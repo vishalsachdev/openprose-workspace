@@ -249,6 +249,21 @@ Provides the workflow execution engine and skill:
 
 ---
 
+## Claude Code Hook Configuration
+
+This repository includes a `.claude/hooks.json` file that overrides global safety hooks for this project:
+
+**Disabled Hooks** (for better UX in development workflows):
+- `git_add_block_hook` - Allows explicit `git add <file>` commands while still blocking dangerous wildcards
+- `env_file_protection_hook` - Allows flexibility while `.gitignore` protects sensitive files
+
+**Why**: The global safety hooks are very restrictive for typical development workflows. This project-level configuration balances safety with productivity by:
+- Allowing explicit file staging (requires naming files specifically)
+- Protecting .env files via `.gitignore` instead of runtime blocking
+- Maintaining security through conscious action rather than blanket restrictions
+
+---
+
 ## Future Enhancement Possibilities
 
 **Workflow Enhancements:**

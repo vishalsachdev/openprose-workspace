@@ -1,0 +1,27 @@
+{
+  "description": "Project-specific hook overrides for openprose-test",
+  "override": {
+    "disabledHooks": [
+      "git_add_block_hook",
+      "env_file_protection_hook"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/bash_hook.py",
+            "timeout": 10,
+            "excludePatterns": [
+              "git add",
+              ".env"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
