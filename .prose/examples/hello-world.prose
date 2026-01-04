@@ -1,0 +1,22 @@
+# Hello World Workflow
+# A simple starter workflow demonstrating OpenProse basics
+
+workflow "hello-world" {
+  description = "Print a greeting and show system info"
+  version = "1.0"
+  
+  step "greeting" {
+    action = "log"
+    message = "🎉 Welcome to OpenProse!"
+  }
+  
+  step "show-info" {
+    action = "system:info"
+    details = ["os", "cpu", "memory"]
+  }
+  
+  step "complete" {
+    action = "log"
+    message = "✅ Workflow completed successfully!"
+  }
+}

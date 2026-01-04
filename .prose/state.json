@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "initialized": true,
+  "firstTime": false,
+  "createdAt": "2026-01-04T17:00:00Z",
+  "telemetry": false,
+  "workflows": [
+    {
+      "name": "explain-codebase",
+      "path": ".prose/explain-codebase.prose",
+      "created": "2026-01-04T17:05:00Z",
+      "lastExecuted": "2026-01-04T17:15:00Z",
+      "status": "completed",
+      "steps": 5,
+      "outputs": [
+        "codebase-map.md",
+        "entry-point.md",
+        "flow-trace.md",
+        "architecture.md",
+        "patterns.md"
+      ]
+    }
+  ],
+  "remote_analyses": [
+    {
+      "name": "canvas-mcp",
+      "repository": "https://github.com/vishalsachdev/canvas-mcp",
+      "analyzed": "2026-01-04T17:20:00Z",
+      "status": "completed",
+      "outputs": [
+        ".prose/canvas-mcp/codebase-map.md",
+        ".prose/canvas-mcp/entry-point.md",
+        ".prose/canvas-mcp/flow-trace.md",
+        ".prose/canvas-mcp/architecture.md",
+        ".prose/canvas-mcp/patterns.md"
+      ]
+    }
+  ]
+}

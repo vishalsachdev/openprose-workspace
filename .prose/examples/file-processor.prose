@@ -1,0 +1,27 @@
+# File Processor Workflow
+# Example workflow for processing files in batch
+
+workflow "file-processor" {
+  description = "Process multiple files with transformations"
+  version = "1.0"
+  
+  input {
+    directory = "./data"
+    pattern = "*.json"
+  }
+  
+  step "validate" {
+    action = "file:validate"
+    schema = "standard"
+  }
+  
+  step "transform" {
+    action = "file:transform"
+    target_format = "csv"
+  }
+  
+  step "output" {
+    action = "file:write"
+    destination = "./processed"
+  }
+}

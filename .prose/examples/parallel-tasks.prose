@@ -1,0 +1,25 @@
+# Parallel Tasks Workflow
+# Example of concurrent task execution
+
+workflow "parallel-tasks" {
+  description = "Execute multiple tasks in parallel"
+  version = "1.0"
+  concurrency = 4
+  
+  step "fetch-data" {
+    action = "http:fetch"
+    url = "https://api.example.com/data"
+    parallel = true
+  }
+  
+  step "process-batch" {
+    action = "compute:batch-process"
+    parallel = true
+    timeout = "5m"
+  }
+  
+  step "aggregate" {
+    action = "data:merge"
+    depends_on = ["fetch-data", "process-batch"]
+  }
+}
